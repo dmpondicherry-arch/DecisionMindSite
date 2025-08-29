@@ -34,8 +34,17 @@ import {
   Github,
   Zap,
   Target,
-  Layers
+  Layers,
+  Building2,
+  Cpu,
+  Factory,
+  ShoppingCart,
+  Heart,
+  Briefcase,
+  TrendingUp,
+  BarChart3
 } from "lucide-react";
+import logoImage from "@assets/image_1756461997493.png";
 
 // Animated Counter Component
 const AnimatedCounter = ({ end, duration = 2, suffix = "" }: { end: number; duration?: number; suffix?: string }) => {
@@ -93,61 +102,55 @@ export default function Home() {
     {
       icon: Download,
       title: "Data Ingestion & Integration",
-      description: "Multi-source ingestion with real-time pipelines and seamless third-party integrations.",
+      description: "Multi-source ingestion with real-time pipelines and seamless integrations.",
       color: "from-blue-500 to-cyan-500"
     },
     {
       icon: MoveHorizontal,
       title: "Data Transformation & ETL/ELT",
-      description: "Automated pipelines with AI-powered data wrangling and schema evolution handling.",
+      description: "Automated pipelines with AI-powered wrangling and schema evolution.",
       color: "from-purple-500 to-pink-500"
     },
     {
       icon: Shield,
       title: "Data Quality & Governance",
-      description: "Advanced monitoring, anomaly detection, and comprehensive metadata tracking.",
+      description: "Advanced monitoring, anomaly detection, and metadata tracking.",
       color: "from-green-500 to-teal-500"
     },
     {
       icon: Eye,
       title: "Data Observability & Reliability",
-      description: "AI-driven root cause analysis with self-healing pipelines and cost optimization.",
+      description: "AI-driven analysis with self-healing pipelines and optimization.",
       color: "from-orange-500 to-red-500"
     },
     {
       icon: CloudUpload,
       title: "Data Migration & Modernization",
-      description: "Legacy to cloud migration with AI-assisted transformation capabilities.",
+      description: "Legacy to cloud migration with AI-assisted transformation.",
       color: "from-indigo-500 to-purple-500"
-    },
-    {
-      icon: BarChart,
-      title: "Advanced Analytics & Visualization",
-      description: "Real-time dashboards, self-service analytics, and predictive insights.",
-      color: "from-pink-500 to-rose-500"
     },
     {
       icon: Bot,
       title: "AI/ML DataOps Enablement",
-      description: "Feature store management, MLOps integration, and data drift detection.",
+      description: "Feature store management, MLOps integration, and drift detection.",
       color: "from-cyan-500 to-blue-500"
     },
     {
       icon: Lock,
       title: "Security, Compliance & Governance",
-      description: "Data masking, role-based security, and automated compliance management.",
+      description: "Data masking, role-based security, and compliance automation.",
       color: "from-emerald-500 to-green-500"
     },
     {
       icon: Settings,
       title: "DataOps Automation & CI/CD",
-      description: "Infrastructure as Code with data version control and deployment automation.",
+      description: "Infrastructure as Code with version control and deployment.",
       color: "from-violet-500 to-purple-500"
     },
     {
       icon: PlusCircle,
       title: "Value-Added Services",
-      description: "Data catalog, knowledge graphs, and chatbot-powered analytics solutions.",
+      description: "Data catalog, knowledge graphs, and chatbot analytics.",
       color: "from-amber-500 to-orange-500"
     }
   ];
@@ -238,16 +241,13 @@ export default function Home() {
         transition={{ duration: 0.6 }}
         className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'navbar-blur border-b border-border' : ''}`}
       >
-        <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
             <motion.div 
               whileHover={{ scale: 1.05 }}
               className="flex items-center space-x-3"
             >
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-purple-600 rounded-lg flex items-center justify-center">
-                <Brain className="h-5 w-5 text-white" />
-              </div>
-              <span className="text-xl font-bold gradient-text">Decision Minds</span>
+              <img src={logoImage} alt="Decision Minds" className="h-10 w-auto" />
             </motion.div>
             
             {/* Desktop Navigation */}
@@ -259,8 +259,8 @@ export default function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 + 0.3 }}
                   whileHover={{ scale: 1.05 }}
-                  onClick={() => scrollToSection(item.toLowerCase().replace(' ', '-'))}
-                  className="text-muted-foreground hover:text-primary transition-colors"
+                  onClick={() => scrollToSection(item === 'Why Us' ? 'why-choose-us' : item.toLowerCase().replace(' ', '-'))}
+                  className={`${isScrolled ? 'text-muted-foreground' : 'text-white'} hover:text-primary transition-colors font-medium`}
                   data-testid={`nav-${item.toLowerCase().replace(' ', '-')}`}
                 >
                   {item}
@@ -303,7 +303,7 @@ export default function Home() {
               {["Home", "Offerings", "Why Us", "Contact"].map((item) => (
                 <button
                   key={item}
-                  onClick={() => scrollToSection(item.toLowerCase().replace(' ', '-'))}
+                  onClick={() => scrollToSection(item === 'Why Us' ? 'why-choose-us' : item.toLowerCase().replace(' ', '-'))}
                   className="block w-full text-left text-muted-foreground hover:text-primary transition-colors"
                   data-testid={`mobile-nav-${item.toLowerCase().replace(' ', '-')}`}
                 >
@@ -324,65 +324,133 @@ export default function Home() {
 
       {/* Hero Section */}
       <section id="home" ref={heroRef} className="relative min-h-screen flex items-center justify-center hero-gradient">
-        {/* Animated background elements */}
+        {/* Enhanced animated background elements */}
         <motion.div style={{ y: yBg }} className="absolute inset-0">
           <div className="floating-particles">
-            {[...Array(5)].map((_, i) => (
+            {[...Array(8)].map((_, i) => (
               <div key={i} className="particle" />
             ))}
           </div>
-          <div className="data-lines opacity-20"></div>
+          <div className="data-lines opacity-30"></div>
           <div className="data-wave"></div>
+          
+          {/* Additional animated elements */}
+          <motion.div 
+            animate={{
+              x: [0, 100, 0],
+              y: [0, -50, 0],
+              opacity: [0.3, 0.7, 0.3]
+            }}
+            transition={{
+              duration: 8,
+              repeat: 999999,
+              ease: "easeInOut"
+            }}
+            className="absolute top-1/4 left-1/3 w-1 h-20 bg-gradient-to-b from-white/50 to-transparent"
+          ></motion.div>
+          
+          <motion.div 
+            animate={{
+              x: [0, -80, 0],
+              y: [0, 30, 0],
+              opacity: [0.2, 0.6, 0.2]
+            }}
+            transition={{
+              duration: 6,
+              repeat: 999999,
+              ease: "easeInOut",
+              delay: 2
+            }}
+            className="absolute bottom-1/4 right-1/4 w-1 h-16 bg-gradient-to-t from-blue-300/50 to-transparent"
+          ></motion.div>
         </motion.div>
         
         <div className="absolute inset-0 bg-black/10"></div>
         
-        {/* Floating animated icons */}
+        {/* Enhanced floating animated icons */}
         <motion.div 
           animate={{ 
-            y: [0, -20, 0],
-            rotate: [0, 5, 0]
+            y: [0, -25, 0],
+            rotate: [0, 10, 0],
+            scale: [1, 1.1, 1]
           }}
           transition={{ 
-            duration: 4,
+            duration: 5,
             repeat: 999999,
             ease: "easeInOut"
           }}
-          className="absolute top-20 left-10 w-16 h-16 bg-white/20 rounded-full flex items-center justify-center"
+          className="absolute top-20 left-10 w-16 h-16 bg-gradient-to-br from-white/30 to-cyan-500/30 rounded-full flex items-center justify-center backdrop-blur-sm"
         >
           <ChartLine className="h-8 w-8 text-white" />
         </motion.div>
         
         <motion.div 
           animate={{ 
-            y: [0, 15, 0],
-            rotate: [0, -5, 0]
+            y: [0, 20, 0],
+            rotate: [0, -10, 0],
+            scale: [1, 1.15, 1]
           }}
           transition={{ 
-            duration: 3,
+            duration: 4,
             repeat: 999999,
             ease: "easeInOut",
-            delay: 1
+            delay: 1.5
           }}
-          className="absolute top-32 right-20 w-20 h-20 bg-white/15 rounded-xl flex items-center justify-center"
+          className="absolute top-32 right-20 w-20 h-20 bg-gradient-to-br from-white/25 to-purple-500/25 rounded-xl flex items-center justify-center backdrop-blur-sm"
         >
           <Database className="h-10 w-10 text-white" />
         </motion.div>
         
         <motion.div 
           animate={{ 
-            y: [0, -10, 0],
-            scale: [1, 1.1, 1]
+            y: [0, -15, 0],
+            scale: [1, 1.2, 1],
+            rotate: [0, 360, 720]
           }}
           transition={{ 
-            duration: 5,
+            duration: 8,
             repeat: 999999,
             ease: "easeInOut",
             delay: 0.5
           }}
-          className="absolute bottom-32 left-20 w-12 h-12 bg-white/25 rounded-lg flex items-center justify-center"
+          className="absolute bottom-32 left-20 w-12 h-12 bg-gradient-to-br from-white/35 to-blue-400/35 rounded-lg flex items-center justify-center backdrop-blur-sm"
         >
           <Settings className="h-6 w-6 text-white" />
+        </motion.div>
+        
+        {/* Additional floating elements for more vibrant effect */}
+        <motion.div 
+          animate={{ 
+            x: [0, 30, 0],
+            y: [0, -20, 0],
+            opacity: [0.2, 0.6, 0.2]
+          }}
+          transition={{ 
+            duration: 6,
+            repeat: 999999,
+            ease: "easeInOut",
+            delay: 2
+          }}
+          className="absolute bottom-20 right-1/3 w-8 h-8 bg-gradient-to-br from-yellow-400/40 to-orange-500/40 rounded-full flex items-center justify-center"
+        >
+          <Zap className="h-4 w-4 text-white" />
+        </motion.div>
+        
+        <motion.div 
+          animate={{ 
+            x: [0, -40, 0],
+            y: [0, 25, 0],
+            opacity: [0.3, 0.7, 0.3]
+          }}
+          transition={{ 
+            duration: 7,
+            repeat: 999999,
+            ease: "easeInOut",
+            delay: 3
+          }}
+          className="absolute top-1/3 right-10 w-6 h-6 bg-gradient-to-br from-green-400/40 to-teal-500/40 rounded-full flex items-center justify-center"
+        >
+          <Target className="h-3 w-3 text-white" />
         </motion.div>
         
         <motion.div style={{ y: yText, opacity }} className="relative z-10 max-w-7xl mx-auto px-6 text-center">
@@ -476,6 +544,78 @@ export default function Home() {
         </motion.div>
       </section>
 
+      {/* Industries We Serve Section */}
+      <section className="py-16 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent"></div>
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <motion.h2 
+              initial={{ y: 50, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-4xl font-bold gradient-text mb-4"
+            >
+              Industries We Serve
+            </motion.h2>
+            <motion.p 
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="text-lg text-muted-foreground max-w-2xl mx-auto"
+            >
+              Delivering tailored DataOps solutions across diverse industry verticals
+            </motion.p>
+          </motion.div>
+          
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6"
+          >
+            {[
+              { icon: Briefcase, name: "Financial", color: "from-blue-500 to-cyan-500" },
+              { icon: Cpu, name: "Technology", color: "from-purple-500 to-pink-500" },
+              { icon: Factory, name: "Manufacturing", color: "from-green-500 to-teal-500" },
+              { icon: Zap, name: "Semiconductors", color: "from-orange-500 to-red-500" },
+              { icon: ShoppingCart, name: "Retail", color: "from-indigo-500 to-purple-500" },
+              { icon: Heart, name: "Healthcare", color: "from-pink-500 to-rose-500" }
+            ].map((industry, index) => {
+              const IconComponent = industry.icon;
+              return (
+                <motion.div 
+                  key={index}
+                  variants={itemVariants}
+                  whileHover={{ y: -8, scale: 1.05 }}
+                  className="text-center group"
+                  data-testid={`industry-${index}`}
+                >
+                  <motion.div 
+                    whileHover={{ rotate: [0, -10, 10, 0] }}
+                    transition={{ duration: 0.5 }}
+                    className={`w-16 h-16 bg-gradient-to-br ${industry.color} rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-all duration-300`}
+                  >
+                    <IconComponent className="h-8 w-8 text-white" />
+                  </motion.div>
+                  <h3 className="font-semibold text-card-foreground group-hover:text-primary transition-colors">
+                    {industry.name}
+                  </h3>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
       {/* Tagline Section */}
       <motion.section 
         initial={{ opacity: 0 }}
@@ -506,6 +646,147 @@ export default function Home() {
           </motion.p>
         </div>
       </motion.section>
+
+      {/* Advanced Analytics & Visualization Highlight Section */}
+      <section className="py-20 bg-gradient-to-br from-primary/10 via-purple-600/10 to-blue-600/10 relative overflow-hidden">
+        <div className="absolute inset-0 data-lines opacity-5"></div>
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            {/* Content Side */}
+            <motion.div
+              initial={{ x: -100, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <motion.h2 
+                initial={{ y: 30, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
+                className="text-4xl md:text-5xl font-bold gradient-text mb-6"
+              >
+                Advanced Analytics & Visualization
+              </motion.h2>
+              <motion.p 
+                initial={{ y: 30, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                viewport={{ once: true }}
+                className="text-xl text-muted-foreground mb-8 leading-relaxed"
+              >
+                Real-time dashboards, self-service analytics, and predictive insights that transform raw data into actionable business intelligence.
+              </motion.p>
+              <motion.div
+                initial={{ y: 30, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                viewport={{ once: true }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"
+              >
+                {[
+                  { icon: BarChart3, title: "Real-time Dashboards", desc: "Live data visualization" },
+                  { icon: TrendingUp, title: "Predictive Analytics", desc: "AI-powered forecasting" },
+                  { icon: Eye, title: "Self-service Analytics", desc: "Intuitive exploration" },
+                  { icon: Target, title: "Business Intelligence", desc: "Actionable insights" }
+                ].map((feature, index) => {
+                  const IconComponent = feature.icon;
+                  return (
+                    <motion.div
+                      key={index}
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      transition={{ delay: index * 0.1 + 0.5, type: "spring" }}
+                      viewport={{ once: true }}
+                      className="flex items-center space-x-3"
+                    >
+                      <div className="w-10 h-10 bg-gradient-to-br from-primary to-purple-600 rounded-lg flex items-center justify-center">
+                        <IconComponent className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <div className="font-semibold text-foreground">{feature.title}</div>
+                        <div className="text-sm text-muted-foreground">{feature.desc}</div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+              <motion.div
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                transition={{ delay: 0.8, type: "spring" }}
+                viewport={{ once: true }}
+              >
+                <Button className="cta-glow bg-gradient-to-r from-primary to-purple-600 text-white hover:from-primary/90 hover:to-purple-600/90" data-testid="button-learn-analytics">
+                  <BarChart className="mr-2 h-5 w-5" />
+                  Explore Analytics Solutions
+                </Button>
+              </motion.div>
+            </motion.div>
+
+            {/* Dashboard Mockup Side */}
+            <motion.div
+              initial={{ x: 100, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="relative"
+            >
+              <motion.div
+                whileHover={{ scale: 1.02, rotateY: 5 }}
+                transition={{ duration: 0.3 }}
+                className="relative bg-gradient-to-br from-card to-card/80 rounded-2xl p-8 shadow-2xl border border-border/50 backdrop-blur-sm"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-purple-600/10 rounded-2xl"></div>
+                <img 
+                  src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjUwIiBmaWxsPSIjMGYxNDI5IiByeD0iMTIiLz4KPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCIgZmlsbD0iIzFmMjkzNyIgcng9IjgiLz4KPHJlY3QgeD0iNDAiIHk9IjQwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjgwIiBmaWxsPSIjMzc0MTUxIiByeD0iNCIvPgo8cGF0aCBkPSJNNjAgMTAwTDkwIDgwTDEyMCA5MEwxNTAgNzBMMTgwIDkwIiBzdHJva2U9IiMzYjgyZjYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIyODAiIGN5PSI4MCIgcj0iMzAiIHN0cm9rZT0iIzM5OGZmMSIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIi8+Cjx0ZXh0IHg9IjI4MCIgeT0iODQiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTkuOSU8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSIxNDAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzM5OGZmMSIgcng9IjQiLz4KPHJlY3QgeD0iMTQwIiB5PSIxNjAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzhmYzNmNyIgcng9IjQiLz4KPHJlY3QgeD0iMjIwIiB5PSIxMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI3MCIgZmlsbD0iIzYzNjZmMSIgcng9IjQiLz4KPHRleHQgeD0iNjAiIHk9IjIyNSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIj5EYXRhIFBpcGVsaW5lPC90ZXh0Pgo8dGV4dCB4PSIyODAiIHk9IjEzMCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIj5VcHRpbWU8L3RleHQ+Cjx0ZXh0IHg9IjE5MCIgeT0iNTAiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkFuYWx5dGljcyBEYXNoYm9hcmQ8L3RleHQ+Cjwvc3ZnPgo=" 
+                  alt="Analytics Dashboard"
+                  className="w-full h-auto rounded-lg relative z-10"
+                />
+                
+                {/* Animated overlay elements */}
+                <motion.div 
+                  animate={{ 
+                    opacity: [0.5, 1, 0.5],
+                    scale: [1, 1.05, 1]
+                  }}
+                  transition={{ 
+                    duration: 2,
+                    repeat: 999999,
+                    ease: "easeInOut"
+                  }}
+                  className="absolute top-12 left-12 w-3 h-3 bg-green-500 rounded-full"
+                ></motion.div>
+                <motion.div 
+                  animate={{ 
+                    opacity: [0.3, 0.8, 0.3],
+                    scale: [1, 1.1, 1]
+                  }}
+                  transition={{ 
+                    duration: 3,
+                    repeat: 999999,
+                    ease: "easeInOut",
+                    delay: 1
+                  }}
+                  className="absolute top-16 right-16 w-2 h-2 bg-blue-500 rounded-full"
+                ></motion.div>
+                <motion.div 
+                  animate={{ 
+                    opacity: [0.4, 0.9, 0.4]
+                  }}
+                  transition={{ 
+                    duration: 2.5,
+                    repeat: 999999,
+                    ease: "easeInOut",
+                    delay: 0.5
+                  }}
+                  className="absolute bottom-16 left-20 w-4 h-4 bg-purple-500 rounded-full"
+                ></motion.div>
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
       {/* Our Offerings Section */}
       <section id="offerings" className="py-20 bg-muted/30 relative overflow-hidden">
@@ -752,48 +1033,68 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Call to Action Section */}
-      <section id="contact" className="py-20 hero-gradient relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/20"></div>
+      {/* Enhanced Call to Action Section */}
+      <section id="contact" className="py-20 relative overflow-hidden">
+        {/* Multi-layered gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary via-purple-600 to-blue-800"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-black/10"></div>
+        <div className="absolute inset-0 data-lines opacity-10"></div>
         
-        {/* Animated background elements */}
+        {/* Enhanced animated background elements */}
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.4, 1],
+            opacity: [0.2, 0.7, 0.2],
+            rotate: [0, 180, 360]
+          }}
+          transition={{ 
+            duration: 6,
+            repeat: 999999,
+            ease: "easeInOut"
+          }}
+          className="absolute top-10 left-10 w-40 h-40 bg-gradient-to-br from-white/20 to-cyan-500/20 rounded-full"
+        ></motion.div>
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.5, 1],
+            opacity: [0.15, 0.6, 0.15],
+            rotate: [0, -120, -240]
+          }}
+          transition={{ 
+            duration: 8,
+            repeat: 999999,
+            ease: "easeInOut",
+            delay: 2
+          }}
+          className="absolute bottom-10 right-10 w-32 h-32 bg-gradient-to-br from-pink-500/20 to-white/20 rounded-full"
+        ></motion.div>
         <motion.div 
           animate={{ 
             scale: [1, 1.2, 1],
-            opacity: [0.3, 0.6, 0.3]
+            opacity: [0.3, 0.8, 0.3],
+            x: [0, 50, 0],
+            y: [0, -30, 0]
           }}
           transition={{ 
             duration: 4,
             repeat: 999999,
-            ease: "easeInOut"
-          }}
-          className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full"
-        ></motion.div>
-        <motion.div 
-          animate={{ 
-            scale: [1, 1.3, 1],
-            opacity: [0.2, 0.5, 0.2]
-          }}
-          transition={{ 
-            duration: 5,
-            repeat: 999999,
             ease: "easeInOut",
             delay: 1
           }}
-          className="absolute bottom-10 right-10 w-24 h-24 bg-white/10 rounded-full"
+          className="absolute top-1/3 left-1/3 w-20 h-20 bg-gradient-to-br from-yellow-400/20 to-orange-500/20 rounded-full"
         ></motion.div>
+        
+        {/* Flowing wave effects */}
         <motion.div 
-          animate={{ 
-            scale: [1, 1.1, 1],
-            opacity: [0.4, 0.7, 0.4]
+          animate={{
+            x: ['-100%', '100%']
           }}
-          transition={{ 
-            duration: 3,
+          transition={{
+            duration: 10,
             repeat: 999999,
-            ease: "easeInOut",
-            delay: 0.5
+            ease: "linear"
           }}
-          className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full"
+          className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12"
         ></motion.div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
