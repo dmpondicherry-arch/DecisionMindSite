@@ -239,7 +239,7 @@ export default function Home() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.6 }}
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'navbar-blur border-b border-border' : ''}`}
+        className="fixed top-0 w-full z-50 bg-white border-b border-gray-200 shadow-sm transition-all duration-300"
       >
         <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex items-center justify-between">
@@ -260,7 +260,7 @@ export default function Home() {
                   transition={{ delay: index * 0.1 + 0.3 }}
                   whileHover={{ scale: 1.05 }}
                   onClick={() => scrollToSection(item === 'Why Us' ? 'why-choose-us' : item.toLowerCase().replace(' ', '-'))}
-                  className={`${isScrolled ? 'text-muted-foreground' : 'text-white'} hover:text-primary transition-colors font-medium`}
+                  className="text-gray-800 hover:text-primary transition-colors font-medium relative group"
                   data-testid={`nav-${item.toLowerCase().replace(' ', '-')}`}
                 >
                   {item}
@@ -284,7 +284,7 @@ export default function Home() {
             {/* Mobile Menu Button */}
             <motion.button 
               whileTap={{ scale: 0.95 }}
-              className="md:hidden text-foreground"
+              className="md:hidden text-gray-800"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               data-testid="button-mobile-menu"
             >
@@ -304,7 +304,7 @@ export default function Home() {
                 <button
                   key={item}
                   onClick={() => scrollToSection(item === 'Why Us' ? 'why-choose-us' : item.toLowerCase().replace(' ', '-'))}
-                  className="block w-full text-left text-muted-foreground hover:text-primary transition-colors"
+                  className="block w-full text-left text-gray-700 hover:text-primary transition-colors font-medium"
                   data-testid={`mobile-nav-${item.toLowerCase().replace(' ', '-')}`}
                 >
                   {item}
@@ -724,64 +724,180 @@ export default function Home() {
               </motion.div>
             </motion.div>
 
-            {/* Dashboard Mockup Side */}
+            {/* Professional Dashboard Mockup */}
             <motion.div
-              initial={{ x: 100, opacity: 0 }}
-              whileInView={{ x: 0, opacity: 1 }}
+              initial={{ y: 50, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
               className="relative"
             >
               <motion.div
-                whileHover={{ scale: 1.02, rotateY: 5 }}
+                whileHover={{ scale: 1.02 }}
                 transition={{ duration: 0.3 }}
-                className="relative bg-gradient-to-br from-card to-card/80 rounded-2xl p-8 shadow-2xl border border-border/50 backdrop-blur-sm"
+                className="relative bg-white rounded-2xl p-6 shadow-2xl border border-gray-200 overflow-hidden"
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-purple-600/10 rounded-2xl"></div>
-                <img 
-                  src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDQwMCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjUwIiBmaWxsPSIjMGYxNDI5IiByeD0iMTIiLz4KPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iMzYwIiBoZWlnaHQ9IjIxMCIgZmlsbD0iIzFmMjkzNyIgcng9IjgiLz4KPHJlY3QgeD0iNDAiIHk9IjQwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjgwIiBmaWxsPSIjMzc0MTUxIiByeD0iNCIvPgo8cGF0aCBkPSJNNjAgMTAwTDkwIDgwTDEyMCA5MEwxNTAgNzBMMTgwIDkwIiBzdHJva2U9IiMzYjgyZjYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIyODAiIGN5PSI4MCIgcj0iMzAiIHN0cm9rZT0iIzM5OGZmMSIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSJub25lIi8+Cjx0ZXh0IHg9IjI4MCIgeT0iODQiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+OTkuOSU8L3RleHQ+CjxyZWN0IHg9IjQwIiB5PSIxNDAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzM5OGZmMSIgcng9IjQiLz4KPHJlY3QgeD0iMTQwIiB5PSIxNjAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCIgZmlsbD0iIzhmYzNmNyIgcng9IjQiLz4KPHJlY3QgeD0iMjIwIiB5PSIxMzAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI3MCIgZmlsbD0iIzYzNjZmMSIgcng9IjQiLz4KPHRleHQgeD0iNjAiIHk9IjIyNSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIj5EYXRhIFBpcGVsaW5lPC90ZXh0Pgo8dGV4dCB4PSIyODAiIHk9IjEzMCIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwIj5VcHRpbWU8L3RleHQ+Cjx0ZXh0IHg9IjE5MCIgeT0iNTAiIGZpbGw9IiNmZmZmZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkFuYWx5dGljcyBEYXNoYm9hcmQ8L3RleHQ+Cjwvc3ZnPgo=" 
-                  alt="Analytics Dashboard"
-                  className="w-full h-auto rounded-lg relative z-10"
-                />
-                
-                {/* Animated overlay elements */}
-                <motion.div 
-                  animate={{ 
-                    opacity: [0.5, 1, 0.5],
-                    scale: [1, 1.05, 1]
-                  }}
-                  transition={{ 
-                    duration: 2,
-                    repeat: 999999,
-                    ease: "easeInOut"
-                  }}
-                  className="absolute top-12 left-12 w-3 h-3 bg-green-500 rounded-full"
-                ></motion.div>
-                <motion.div 
-                  animate={{ 
-                    opacity: [0.3, 0.8, 0.3],
-                    scale: [1, 1.1, 1]
-                  }}
-                  transition={{ 
-                    duration: 3,
-                    repeat: 999999,
-                    ease: "easeInOut",
-                    delay: 1
-                  }}
-                  className="absolute top-16 right-16 w-2 h-2 bg-blue-500 rounded-full"
-                ></motion.div>
-                <motion.div 
-                  animate={{ 
-                    opacity: [0.4, 0.9, 0.4]
-                  }}
-                  transition={{ 
-                    duration: 2.5,
-                    repeat: 999999,
-                    ease: "easeInOut",
-                    delay: 0.5
-                  }}
-                  className="absolute bottom-16 left-20 w-4 h-4 bg-purple-500 rounded-full"
-                ></motion.div>
+                {/* Dashboard Header */}
+                <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
+                  <h3 className="text-lg font-semibold text-gray-800">Analytics Dashboard</h3>
+                  <motion.div 
+                    animate={{ opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 2, repeat: 999999 }}
+                    className="flex items-center space-x-2"
+                  >
+                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-sm text-gray-600">Live</span>
+                  </motion.div>
+                </div>
+
+                {/* KPI Cards Row */}
+                <div className="grid grid-cols-3 gap-4 mb-6">
+                  <motion.div 
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    transition={{ delay: 0.3, type: "spring" }}
+                    viewport={{ once: true }}
+                    className="bg-blue-50 p-4 rounded-lg border border-blue-100"
+                  >
+                    <div className="text-2xl font-bold text-blue-600">99%</div>
+                    <div className="text-sm text-gray-600">Pipeline Success</div>
+                  </motion.div>
+                  <motion.div 
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    transition={{ delay: 0.4, type: "spring" }}
+                    viewport={{ once: true }}
+                    className="bg-green-50 p-4 rounded-lg border border-green-100"
+                  >
+                    <div className="text-2xl font-bold text-green-600">2s</div>
+                    <div className="text-sm text-gray-600">Avg Latency</div>
+                  </motion.div>
+                  <motion.div 
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    transition={{ delay: 0.5, type: "spring" }}
+                    viewport={{ once: true }}
+                    className="bg-purple-50 p-4 rounded-lg border border-purple-100"
+                  >
+                    <div className="text-2xl font-bold text-purple-600">98%</div>
+                    <div className="text-sm text-gray-600">Data Quality</div>
+                  </motion.div>
+                </div>
+
+                {/* Pipeline Flow Diagram */}
+                <div className="mb-6">
+                  <h4 className="text-sm font-medium text-gray-700 mb-3">Data Pipeline Flow</h4>
+                  <div className="flex items-center justify-between">
+                    {['Ingest', 'Transform', 'Validate', 'Store', 'Analyze'].map((step, index) => (
+                      <div key={step} className="flex items-center">
+                        <motion.div 
+                          initial={{ scale: 0 }}
+                          whileInView={{ scale: 1 }}
+                          transition={{ delay: index * 0.1 + 0.6 }}
+                          viewport={{ once: true }}
+                          className="relative"
+                        >
+                          <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-xs font-medium">
+                            {index + 1}
+                          </div>
+                          <motion.div 
+                            animate={{ scale: [1, 1.2, 1], opacity: [0.5, 1, 0.5] }}
+                            transition={{ duration: 2, repeat: 999999, delay: index * 0.3 }}
+                            className="absolute inset-0 bg-blue-400 rounded-full"
+                          ></motion.div>
+                        </motion.div>
+                        {index < 4 && (
+                          <motion.div 
+                            initial={{ scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            transition={{ delay: index * 0.1 + 0.8 }}
+                            viewport={{ once: true }}
+                            className="w-8 h-0.5 bg-gray-300 mx-2"
+                          ></motion.div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-between mt-2 text-xs text-gray-600">
+                    {['Ingest', 'Transform', 'Validate', 'Store', 'Analyze'].map((step) => (
+                      <span key={step} className="w-12 text-center">{step}</span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Charts Row */}
+                <div className="grid grid-cols-2 gap-4">
+                  {/* Line Chart */}
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h5 className="text-sm font-medium text-gray-700 mb-3">Data Volume Trends</h5>
+                    <div className="h-20 relative">
+                      <svg width="100%" height="100%" viewBox="0 0 160 80" className="absolute inset-0">
+                        <motion.path
+                          d="M10 60 L40 45 L70 50 L100 30 L130 35 L150 25"
+                          stroke="#3b82f6"
+                          strokeWidth="2"
+                          fill="none"
+                          initial={{ pathLength: 0 }}
+                          whileInView={{ pathLength: 1 }}
+                          transition={{ duration: 2, delay: 1 }}
+                          viewport={{ once: true }}
+                        />
+                        <defs>
+                          <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.3"/>
+                            <stop offset="100%" stopColor="#3b82f6" stopOpacity="0"/>
+                          </linearGradient>
+                        </defs>
+                        <motion.path
+                          d="M10 60 L40 45 L70 50 L100 30 L130 35 L150 25 L150 70 L10 70 Z"
+                          fill="url(#gradient)"
+                          initial={{ pathLength: 0, opacity: 0 }}
+                          whileInView={{ pathLength: 1, opacity: 1 }}
+                          transition={{ duration: 2, delay: 1.2 }}
+                          viewport={{ once: true }}
+                        />
+                      </svg>
+                    </div>
+                  </div>
+
+                  {/* Bar Chart */}
+                  <div className="bg-gray-50 p-4 rounded-lg">
+                    <h5 className="text-sm font-medium text-gray-700 mb-3">Processing Status</h5>
+                    <div className="flex items-end justify-between h-20 space-x-2">
+                      {[60, 40, 75, 50, 80].map((height, index) => (
+                        <motion.div
+                          key={index}
+                          initial={{ height: 0 }}
+                          whileInView={{ height: `${height}%` }}
+                          transition={{ delay: index * 0.1 + 1.5, duration: 0.5 }}
+                          viewport={{ once: true }}
+                          className={`w-6 rounded-t ${
+                            index % 3 === 0 ? 'bg-blue-500' : index % 3 === 1 ? 'bg-green-500' : 'bg-purple-500'
+                          }`}
+                        ></motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Real-time Indicators */}
+                <div className="absolute top-4 right-4 flex space-x-2">
+                  <motion.div 
+                    animate={{ opacity: [0.3, 1, 0.3] }}
+                    transition={{ duration: 1.5, repeat: 999999 }}
+                    className="w-2 h-2 bg-green-500 rounded-full"
+                  ></motion.div>
+                  <motion.div 
+                    animate={{ opacity: [0.3, 1, 0.3] }}
+                    transition={{ duration: 1.5, repeat: 999999, delay: 0.5 }}
+                    className="w-2 h-2 bg-blue-500 rounded-full"
+                  ></motion.div>
+                  <motion.div 
+                    animate={{ opacity: [0.3, 1, 0.3] }}
+                    transition={{ duration: 1.5, repeat: 999999, delay: 1 }}
+                    className="w-2 h-2 bg-purple-500 rounded-full"
+                  ></motion.div>
+                </div>
               </motion.div>
             </motion.div>
           </div>
