@@ -1,0 +1,61 @@
+Build a modern **animated landing page** for **Decision Minds – DataOps Solutions**.  
+The page should be visually appealing with smooth animations, subtle motion effects, and a professional tech feel.  
+
+### Branding:
+- Company Name: **Decision Minds**
+- Tagline: **"Empowering Businesses with Intelligent DataOps"**
+- Theme: Futuristic, clean, and professional.
+- Colors: Gradient Blue + White + Dark Grey (cloud/data theme).
+- Typography: Sleek, modern fonts.
+
+### Page Structure:
+
+1. **Hero Section (Animated)**
+   - Headline: "Transform Your Data Journey with Intelligent DataOps"
+   - Subtext: "From ingestion to analytics, we deliver automation, reliability, and AI-powered intelligence for your enterprise data."
+   - Animated background: flowing abstract data waves / particle effects / gradient animations.
+   - CTA Buttons (animated hover effects): **"Get Started"**, **"Contact Us"**
+
+2. **Animated Offerings Section (Cards with Fade/Slide Effects)**
+   Show 10 offerings as interactive/animated cards:
+   - **Data Ingestion & Integration**
+   - **Data Transformation & ETL/ELT**
+   - **Data Quality & Governance**
+   - **Data Observability & Reliability**
+   - **Data Migration & Modernization**
+   - **Advanced Analytics & Visualization**
+   - **AI/ML DataOps Enablement**
+   - **Security, Compliance & Governance**
+   - **DataOps Automation & CI/CD**
+   - **Value-Added Services**
+
+   ➝ Each card should animate on hover (scale, glow, tilt, or slide-in effects).  
+   ➝ Icons/illustrations for each service.  
+   ➝ Short 2–3 line description per card.  
+
+3. **Why Choose Us (Animated Counters + Icons)**
+   - ✅ End-to-End DataOps Expertise  
+   - ✅ AI-Powered Automation  
+   - ✅ Cloud & Multi-Platform Support  
+   - ✅ Faster Time to Insights  
+   ➝ Use animated counters (e.g., "50+ Pipelines Automated", "99.9% Uptime").  
+
+4. **Call to Action (with Motion)**
+   - Background animation (gradient waves or abstract lines).  
+   - Text: "Ready to Transform Your DataOps Journey?"  
+   - Big CTA Button with glowing hover effect: **"Talk to Our Experts"**
+
+5. **Footer**
+   - Simple clean footer with links: Home | Offerings | Contact  
+   - Company name: Decision Minds © 2025  
+
+### Animation Style:
+- Smooth fade-ins and slide-ups as user scrolls.  
+- Hover animations on buttons/cards.  
+- Background animation (particles / gradient waves / data-flow lines).  
+- Responsive design for desktop, tablet, mobile.  
+
+### Tech Requirements:
+- Modern HTML, CSS, JS (Tailwind + GSAP/Framer Motion for animations if possible).  
+- Clean grid layout for offerings.  
+- Interactive, professional, and optimized for performance.  

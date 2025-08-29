@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -29,12 +31,46 @@ import {
   MapPin,
   Linkedin,
   Twitter,
-  Github
+  Github,
+  Zap,
+  Target,
+  Layers
 } from "lucide-react";
+
+// Animated Counter Component
+const AnimatedCounter = ({ end, duration = 2, suffix = "" }: { end: number; duration?: number; suffix?: string }) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref);
+
+  useEffect(() => {
+    if (isInView) {
+      let startTime: number;
+      const animate = (currentTime: number) => {
+        if (!startTime) startTime = currentTime;
+        const progress = Math.min((currentTime - startTime) / (duration * 1000), 1);
+        setCount(Math.floor(progress * end));
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        }
+      };
+      requestAnimationFrame(animate);
+    }
+  }, [isInView, end, duration]);
+
+  return <span ref={ref}>{count}{suffix}</span>;
+};
 
 export default function Home() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { scrollY } = useScroll();
+  const heroRef = useRef(null);
+  
+  // Parallax effects
+  const yBg = useTransform(scrollY, [0, 500], [0, 150]);
+  const yText = useTransform(scrollY, [0, 500], [0, 100]);
+  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,52 +93,62 @@ export default function Home() {
     {
       icon: Download,
       title: "Data Ingestion & Integration",
-      description: "Multi-source ingestion (databases, APIs, logs, IoT, Kafka, cloud storage), real-time pipelines (Kafka, Spark, Flink), CDC sync, third-party integrations (Salesforce, ERP, SAP, Shopify)."
+      description: "Multi-source ingestion with real-time pipelines and seamless third-party integrations.",
+      color: "from-blue-500 to-cyan-500"
     },
     {
       icon: MoveHorizontal,
       title: "Data Transformation & ETL/ELT",
-      description: "Automated pipelines (Databricks, Snowflake, Airflow), auto-remediation for failures, AI-powered data wrangling, schema evolution handling."
+      description: "Automated pipelines with AI-powered data wrangling and schema evolution handling.",
+      color: "from-purple-500 to-pink-500"
     },
     {
       icon: Shield,
       title: "Data Quality & Governance",
-      description: "Data quality monitoring, anomaly detection, rules engine validation, duplicate/error handling, metadata & lineage tracking."
+      description: "Advanced monitoring, anomaly detection, and comprehensive metadata tracking.",
+      color: "from-green-500 to-teal-500"
     },
     {
       icon: Eye,
       title: "Data Observability & Reliability",
-      description: "Observability dashboards, AI-driven root cause analysis, self-healing pipelines, cost optimization."
+      description: "AI-driven root cause analysis with self-healing pipelines and cost optimization.",
+      color: "from-orange-500 to-red-500"
     },
     {
       icon: CloudUpload,
       title: "Data Migration & Modernization",
-      description: "Legacy to cloud migration, AI-assisted migration, lake → lakehouse transformation, multi-cloud migration."
+      description: "Legacy to cloud migration with AI-assisted transformation capabilities.",
+      color: "from-indigo-500 to-purple-500"
     },
     {
       icon: BarChart,
       title: "Advanced Analytics & Visualization",
-      description: "BI dashboards (Power BI, Tableau, Looker), self-service analytics, real-time dashboards, predictive analytics."
+      description: "Real-time dashboards, self-service analytics, and predictive insights.",
+      color: "from-pink-500 to-rose-500"
     },
     {
       icon: Bot,
       title: "AI/ML DataOps Enablement",
-      description: "Feature store management, MLOps integration, data drift detection, AI-powered data cleaning."
+      description: "Feature store management, MLOps integration, and data drift detection.",
+      color: "from-cyan-500 to-blue-500"
     },
     {
       icon: Lock,
       title: "Security, Compliance & Governance",
-      description: "Data masking/anonymization, role-based security, audit trails, compliance automation (GDPR, HIPAA)."
+      description: "Data masking, role-based security, and automated compliance management.",
+      color: "from-emerald-500 to-green-500"
     },
     {
       icon: Settings,
       title: "DataOps Automation & CI/CD",
-      description: "CI/CD pipelines, Infrastructure as Code (Terraform, Kubernetes), data version control, blue/green deployment."
+      description: "Infrastructure as Code with data version control and deployment automation.",
+      color: "from-violet-500 to-purple-500"
     },
     {
       icon: PlusCircle,
       title: "Value-Added Services",
-      description: "Data catalog & discovery, knowledge graphs, chatbot-powered analytics, Cloud FinOps optimization."
+      description: "Data catalog, knowledge graphs, and chatbot-powered analytics solutions.",
+      color: "from-amber-500 to-orange-500"
     }
   ];
 
@@ -110,319 +156,599 @@ export default function Home() {
     {
       icon: Infinity,
       title: "End-to-End DataOps Expertise",
-      description: "Complete data lifecycle management from ingestion to insights with proven methodologies and best practices."
+      description: "Complete data lifecycle management with proven methodologies.",
+      stat: "300+",
+      statLabel: "Projects Delivered"
     },
     {
       icon: Brain,
       title: "AI-Powered Automation",
-      description: "Intelligent automation reduces manual effort by 80% while improving data quality and pipeline reliability."
+      description: "Intelligent automation reducing manual effort by 80%.",
+      stat: "80%",
+      statLabel: "Effort Reduction"
     },
     {
       icon: Cloud,
       title: "Cloud & Multi-Platform Support",
-      description: "Seamless integration across AWS, Azure, GCP, and hybrid environments with vendor-agnostic architecture."
+      description: "Seamless integration across all major cloud platforms.",
+      stat: "99.9%",
+      statLabel: "Uptime Guarantee"
     },
     {
       icon: Gauge,
       title: "Faster Time to Insights",
-      description: "Accelerate analytics delivery by 60% with pre-built accelerators and automated deployment pipelines."
+      description: "Accelerated analytics delivery with pre-built accelerators.",
+      stat: "60%",
+      statLabel: "Faster Delivery"
     }
   ];
 
-  const additionalBenefits = [
-    {
-      title: "300+ Successful Deployments",
-      description: "Across Fortune 500 companies and enterprise clients"
-    },
-    {
-      title: "99.9% Pipeline Reliability",
-      description: "Self-healing systems with automated monitoring"
-    },
-    {
-      title: "24/7 Expert Support",
-      description: "Global team ensuring continuous operations"
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1
+      }
     }
-  ];
+  };
+
+  const itemVariants = {
+    hidden: { y: 50, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { y: 50, opacity: 0, scale: 0.95 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut"
+      }
+    },
+    hover: {
+      y: -12,
+      scale: 1.02,
+      rotateX: 5,
+      rotateY: 5,
+      transition: {
+        duration: 0.3,
+        ease: "easeOut"
+      }
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Navigation */}
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'navbar-blur border-b border-border' : ''}`}>
+      <motion.nav 
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6 }}
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'navbar-blur border-b border-border' : ''}`}
+      >
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <Brain className="h-5 w-5 text-primary-foreground" />
+            <motion.div 
+              whileHover={{ scale: 1.05 }}
+              className="flex items-center space-x-3"
+            >
+              <div className="w-8 h-8 bg-gradient-to-br from-primary to-purple-600 rounded-lg flex items-center justify-center">
+                <Brain className="h-5 w-5 text-white" />
               </div>
-              <span className="text-xl font-bold text-foreground">Decision Minds</span>
-            </div>
+              <span className="text-xl font-bold gradient-text">Decision Minds</span>
+            </motion.div>
             
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
-              <button 
-                onClick={() => scrollToSection('home')} 
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-home"
+              {["Home", "Offerings", "Why Us", "Contact"].map((item, index) => (
+                <motion.button
+                  key={item}
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 + 0.3 }}
+                  whileHover={{ scale: 1.05 }}
+                  onClick={() => scrollToSection(item.toLowerCase().replace(' ', '-'))}
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  data-testid={`nav-${item.toLowerCase().replace(' ', '-')}`}
+                >
+                  {item}
+                </motion.button>
+              ))}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.6 }}
               >
-                Home
-              </button>
-              <button 
-                onClick={() => scrollToSection('offerings')} 
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-offerings"
-              >
-                Offerings
-              </button>
-              <button 
-                onClick={() => scrollToSection('why-choose-us')} 
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-why-us"
-              >
-                Why Us
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')} 
-                className="text-muted-foreground hover:text-primary transition-colors"
-                data-testid="nav-contact"
-              >
-                Contact
-              </button>
-              <Button 
-                onClick={() => scrollToSection('contact')} 
-                className="bg-primary text-primary-foreground hover:bg-primary/90"
-                data-testid="button-get-started-nav"
-              >
-                Get Started
-              </Button>
+                <Button 
+                  onClick={() => scrollToSection('contact')} 
+                  className="cta-glow bg-gradient-to-r from-primary to-purple-600 text-white hover:from-primary/90 hover:to-purple-600/90"
+                  data-testid="button-get-started-nav"
+                >
+                  Get Started
+                </Button>
+              </motion.div>
             </div>
             
             {/* Mobile Menu Button */}
-            <button 
+            <motion.button 
+              whileTap={{ scale: 0.95 }}
               className="md:hidden text-foreground"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               data-testid="button-mobile-menu"
             >
               <Menu className="h-6 w-6" />
-            </button>
+            </motion.button>
           </div>
 
           {/* Mobile Menu */}
           {isMobileMenuOpen && (
-            <div className="md:hidden mt-4 pb-4 space-y-4 bg-card/95 backdrop-blur-md rounded-lg p-4 border border-border">
-              <button 
-                onClick={() => scrollToSection('home')} 
-                className="block w-full text-left text-muted-foreground hover:text-primary transition-colors"
-                data-testid="mobile-nav-home"
-              >
-                Home
-              </button>
-              <button 
-                onClick={() => scrollToSection('offerings')} 
-                className="block w-full text-left text-muted-foreground hover:text-primary transition-colors"
-                data-testid="mobile-nav-offerings"
-              >
-                Offerings
-              </button>
-              <button 
-                onClick={() => scrollToSection('why-choose-us')} 
-                className="block w-full text-left text-muted-foreground hover:text-primary transition-colors"
-                data-testid="mobile-nav-why-us"
-              >
-                Why Us
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')} 
-                className="block w-full text-left text-muted-foreground hover:text-primary transition-colors"
-                data-testid="mobile-nav-contact"
-              >
-                Contact
-              </button>
+            <motion.div 
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden mt-4 pb-4 space-y-4 bg-card/95 backdrop-blur-md rounded-lg p-4 border border-border"
+            >
+              {["Home", "Offerings", "Why Us", "Contact"].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase().replace(' ', '-'))}
+                  className="block w-full text-left text-muted-foreground hover:text-primary transition-colors"
+                  data-testid={`mobile-nav-${item.toLowerCase().replace(' ', '-')}`}
+                >
+                  {item}
+                </button>
+              ))}
               <Button 
                 onClick={() => scrollToSection('contact')} 
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
+                className="w-full bg-gradient-to-r from-primary to-purple-600 text-white"
                 data-testid="button-get-started-mobile"
               >
                 Get Started
               </Button>
-            </div>
+            </motion.div>
           )}
         </div>
-      </nav>
+      </motion.nav>
 
       {/* Hero Section */}
-      <section id="home" className="relative min-h-screen flex items-center justify-center hero-gradient">
+      <section id="home" ref={heroRef} className="relative min-h-screen flex items-center justify-center hero-gradient">
+        {/* Animated background elements */}
+        <motion.div style={{ y: yBg }} className="absolute inset-0">
+          <div className="floating-particles">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="particle" />
+            ))}
+          </div>
+          <div className="data-lines opacity-20"></div>
+          <div className="data-wave"></div>
+        </motion.div>
+        
         <div className="absolute inset-0 bg-black/10"></div>
         
-        {/* Floating data visualization elements */}
-        <div className="absolute top-20 left-10 w-16 h-16 bg-white/20 rounded-full flex items-center justify-center animate-pulse">
+        {/* Floating animated icons */}
+        <motion.div 
+          animate={{ 
+            y: [0, -20, 0],
+            rotate: [0, 5, 0]
+          }}
+          transition={{ 
+            duration: 4,
+            repeat: 999999,
+            ease: "easeInOut"
+          }}
+          className="absolute top-20 left-10 w-16 h-16 bg-white/20 rounded-full flex items-center justify-center"
+        >
           <ChartLine className="h-8 w-8 text-white" />
-        </div>
-        <div className="absolute top-32 right-20 w-20 h-20 bg-white/15 rounded-xl flex items-center justify-center animate-pulse" style={{ animationDelay: '1s' }}>
-          <Database className="h-10 w-10 text-white" />
-        </div>
-        <div className="absolute bottom-32 left-20 w-12 h-12 bg-white/25 rounded-lg flex items-center justify-center animate-pulse" style={{ animationDelay: '0.5s' }}>
-          <Settings className="h-6 w-6 text-white" />
-        </div>
+        </motion.div>
         
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+        <motion.div 
+          animate={{ 
+            y: [0, 15, 0],
+            rotate: [0, -5, 0]
+          }}
+          transition={{ 
+            duration: 3,
+            repeat: 999999,
+            ease: "easeInOut",
+            delay: 1
+          }}
+          className="absolute top-32 right-20 w-20 h-20 bg-white/15 rounded-xl flex items-center justify-center"
+        >
+          <Database className="h-10 w-10 text-white" />
+        </motion.div>
+        
+        <motion.div 
+          animate={{ 
+            y: [0, -10, 0],
+            scale: [1, 1.1, 1]
+          }}
+          transition={{ 
+            duration: 5,
+            repeat: 999999,
+            ease: "easeInOut",
+            delay: 0.5
+          }}
+          className="absolute bottom-32 left-20 w-12 h-12 bg-white/25 rounded-lg flex items-center justify-center"
+        >
+          <Settings className="h-6 w-6 text-white" />
+        </motion.div>
+        
+        <motion.div style={{ y: yText, opacity }} className="relative z-10 max-w-7xl mx-auto px-6 text-center">
+          <motion.h1 
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight"
+          >
             Transform Your Data Journey with{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">
+            <motion.span 
+              className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200"
+              animate={{
+                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"]
+              }}
+              transition={{
+                duration: 3,
+                repeat: 999999,
+                ease: "easeInOut"
+              }}
+            >
               Intelligent DataOps
-            </span>
-          </h1>
+            </motion.span>
+          </motion.h1>
           
-          <p className="text-xl md:text-2xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed">
+          <motion.p 
+            initial={{ y: 50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-xl md:text-2xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed"
+          >
             From ingestion to analytics, we deliver automation, reliability, and AI-powered intelligence for your enterprise data.
-          </p>
+          </motion.p>
           
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <Button 
-              size="lg" 
-              className="bg-white text-primary hover:bg-gray-100 transition-all shadow-xl px-8 py-4 text-lg font-semibold"
-              onClick={() => scrollToSection('contact')}
-              data-testid="button-get-started-hero"
-            >
-              <Download className="mr-2 h-5 w-5" />
-              Get Started
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary transition-all px-8 py-4 text-lg font-semibold"
-              onClick={() => scrollToSection('contact')}
-              data-testid="button-contact-us-hero"
-            >
-              <Phone className="mr-2 h-5 w-5" />
-              Contact Us
-            </Button>
-          </div>
+          <motion.div 
+            initial={{ y: 50, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="flex flex-col sm:flex-row gap-6 justify-center items-center"
+          >
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button 
+                size="lg" 
+                className="cta-glow bg-white text-primary hover:bg-gray-100 transition-all shadow-xl px-8 py-4 text-lg font-semibold"
+                onClick={() => scrollToSection('contact')}
+                data-testid="button-get-started-hero"
+              >
+                <Download className="mr-2 h-5 w-5" />
+                Get Started
+              </Button>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary transition-all px-8 py-4 text-lg font-semibold"
+                onClick={() => scrollToSection('contact')}
+                data-testid="button-contact-us-hero"
+              >
+                <Phone className="mr-2 h-5 w-5" />
+                Contact Us
+              </Button>
+            </motion.div>
+          </motion.div>
           
-          {/* Key Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 max-w-4xl mx-auto">
-            <div className="text-center" data-testid="stat-deployments">
-              <div className="text-4xl font-bold text-white mb-2">300+</div>
-              <div className="text-blue-200">Successful Deployments</div>
-            </div>
-            <div className="text-center" data-testid="stat-clients">
-              <div className="text-4xl font-bold text-white mb-2">50+</div>
-              <div className="text-blue-200">Enterprise Clients</div>
-            </div>
-            <div className="text-center" data-testid="stat-reliability">
-              <div className="text-4xl font-bold text-white mb-2">99.9%</div>
-              <div className="text-blue-200">Pipeline Reliability</div>
-            </div>
-          </div>
-        </div>
+          {/* Animated Stats */}
+          <motion.div 
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 max-w-4xl mx-auto"
+          >
+            {[
+              { value: 300, suffix: "+", label: "Successful Deployments" },
+              { value: 50, suffix: "+", label: "Enterprise Clients" },
+              { value: 99.9, suffix: "%", label: "Pipeline Reliability" }
+            ].map((stat, index) => (
+              <motion.div 
+                key={index}
+                whileHover={{ scale: 1.05 }}
+                className="text-center"
+                data-testid={`stat-${index}`}
+              >
+                <div className="text-4xl font-bold text-white mb-2">
+                  <AnimatedCounter end={stat.value} suffix={stat.suffix} />
+                </div>
+                <div className="text-blue-200">{stat.label}</div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Tagline Section */}
-      <section className="py-16 bg-card">
+      <motion.section 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="py-16 bg-card"
+      >
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Empowering Businesses with End-to-End DataOps Solutions
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+          <motion.h2 
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="text-3xl md:text-4xl font-bold gradient-text mb-4"
+          >
+            Empowering Businesses with Intelligent DataOps
+          </motion.h2>
+          <motion.p 
+            initial={{ y: 30, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="text-xl text-muted-foreground max-w-3xl mx-auto"
+          >
             We bridge the gap between raw data and actionable insights through intelligent automation, 
             scalable architecture, and AI-powered optimization.
-          </p>
+          </motion.p>
         </div>
-      </section>
+      </motion.section>
 
       {/* Our Offerings Section */}
-      <section id="offerings" className="py-20 bg-muted/30">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Our Offerings</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+      <section id="offerings" className="py-20 bg-muted/30 relative overflow-hidden">
+        <div className="absolute inset-0 data-lines opacity-5"></div>
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <motion.h2 
+              initial={{ y: 50, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl font-bold gradient-text mb-6"
+            >
+              Our Offerings
+            </motion.h2>
+            <motion.p 
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="text-xl text-muted-foreground max-w-3xl mx-auto"
+            >
               Comprehensive DataOps solutions designed to accelerate your data transformation journey
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
             {offerings.map((offering, index) => {
               const IconComponent = offering.icon;
               return (
-                <Card key={index} className="card-hover border border-border bg-card" data-testid={`card-offering-${index}`}>
-                  <CardContent className="p-8">
-                    <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                      <IconComponent className="h-8 w-8 text-primary" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-card-foreground mb-4">{offering.title}</h3>
-                    <p className="text-muted-foreground mb-6 leading-relaxed">
-                      {offering.description}
-                    </p>
-                    <div className="flex items-center text-primary font-semibold cursor-pointer hover:text-primary/80 transition-colors">
-                      <span>Learn More</span>
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </div>
-                  </CardContent>
-                </Card>
+                <motion.div key={index} variants={itemVariants}>
+                  <motion.div
+                    variants={cardVariants}
+                    whileHover="hover"
+                    className="h-full"
+                  >
+                    <Card className="card-glow border border-border bg-card h-full group" data-testid={`card-offering-${index}`}>
+                      <CardContent className="p-8 h-full flex flex-col">
+                        <motion.div 
+                          whileHover={{ rotate: [0, -10, 10, 0] }}
+                          transition={{ duration: 0.5 }}
+                          className={`w-16 h-16 bg-gradient-to-br ${offering.color} rounded-xl flex items-center justify-center mb-6 group-hover:shadow-lg transition-all duration-300`}
+                        >
+                          <IconComponent className="h-8 w-8 text-white" />
+                        </motion.div>
+                        <h3 className="text-2xl font-bold text-card-foreground mb-4 group-hover:text-primary transition-colors">
+                          {offering.title}
+                        </h3>
+                        <p className="text-muted-foreground mb-6 leading-relaxed flex-grow">
+                          {offering.description}
+                        </p>
+                        <motion.div 
+                          whileHover={{ x: 5 }}
+                          className="flex items-center text-primary font-semibold cursor-pointer group-hover:text-purple-600 transition-colors"
+                        >
+                          <span>Learn More</span>
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </motion.div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Why Choose Us Section */}
-      <section id="why-choose-us" className="py-20 bg-card">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">Why Choose Decision Minds</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+      <section id="why-choose-us" className="py-20 bg-card relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-600/5"></div>
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <motion.h2 
+              initial={{ y: 50, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl font-bold gradient-text mb-6"
+            >
+              Why Choose Decision Minds
+            </motion.h2>
+            <motion.p 
+              initial={{ y: 30, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="text-xl text-muted-foreground max-w-3xl mx-auto"
+            >
               We combine deep technical expertise with proven business results to deliver DataOps solutions that drive real value.
-            </p>
-          </div>
+            </motion.p>
+          </motion.div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16"
+          >
             {whyChooseUsFeatures.map((feature, index) => {
               const IconComponent = feature.icon;
               return (
-                <div key={index} className="text-center group" data-testid={`feature-${index}`}>
-                  <div className="w-20 h-20 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-                    <IconComponent className="h-10 w-10 text-white" />
-                  </div>
-                  <h3 className="text-xl font-bold text-card-foreground mb-4">{feature.title}</h3>
+                <motion.div 
+                  key={index} 
+                  variants={itemVariants}
+                  whileHover={{ y: -10, scale: 1.02 }}
+                  className="text-center group"
+                  data-testid={`feature-${index}`}
+                >
+                  <motion.div 
+                    whileHover={{ 
+                      scale: 1.1,
+                      rotate: [0, -5, 5, 0]
+                    }}
+                    transition={{ duration: 0.3 }}
+                    className="w-20 h-20 bg-gradient-to-br from-primary to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:shadow-2xl transition-all duration-300 relative"
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-br from-primary to-purple-600 rounded-2xl opacity-20"></div>
+                    <IconComponent className="h-10 w-10 text-white relative z-10" />
+                  </motion.div>
+                  
+                  <motion.div 
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    transition={{ delay: index * 0.1 + 0.5, type: "spring" }}
+                    className="text-3xl font-bold gradient-text mb-2"
+                  >
+                    <AnimatedCounter 
+                      end={parseFloat(feature.stat.replace(/[^0-9.]/g, ''))} 
+                      suffix={feature.stat.includes('%') ? '%' : '+'} 
+                    />
+                  </motion.div>
+                  <div className="text-sm text-muted-foreground mb-4">{feature.statLabel}</div>
+                  
+                  <h3 className="text-xl font-bold text-card-foreground mb-4 group-hover:text-primary transition-colors">
+                    {feature.title}
+                  </h3>
                   <p className="text-muted-foreground leading-relaxed">
                     {feature.description}
                   </p>
-                </div>
+                </motion.div>
               );
             })}
-          </div>
+          </motion.div>
 
           {/* Additional Benefits */}
-          <div className="bg-muted/50 rounded-3xl p-12">
+          <motion.div 
+            initial={{ y: 100, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="bg-gradient-to-r from-muted/50 to-muted/30 rounded-3xl p-12 backdrop-blur-sm"
+          >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              {/* Infrastructure illustration */}
-              <div className="relative">
-                <div className="bg-gradient-to-br from-primary/20 to-blue-600/20 rounded-2xl p-8 h-80 flex items-center justify-center">
-                  <div className="text-center">
-                    <Server className="h-24 w-24 text-primary mx-auto mb-4" />
-                    <div className="text-2xl font-bold text-foreground mb-2">Enterprise-Grade Infrastructure</div>
+              <motion.div 
+                whileHover={{ scale: 1.02 }}
+                className="relative"
+              >
+                <div className="bg-gradient-to-br from-primary/20 to-purple-600/20 rounded-2xl p-8 h-80 flex items-center justify-center relative overflow-hidden">
+                  <div className="absolute inset-0 data-lines opacity-10"></div>
+                  <div className="text-center relative z-10">
+                    <motion.div
+                      animate={{ 
+                        rotateY: [0, 360],
+                      }}
+                      transition={{
+                        duration: 8,
+                        repeat: 999999,
+                        ease: "linear"
+                      }}
+                    >
+                      <Server className="h-24 w-24 text-primary mx-auto mb-4" />
+                    </motion.div>
+                    <div className="text-2xl font-bold gradient-text mb-2">Enterprise-Grade Infrastructure</div>
                     <div className="text-muted-foreground">ISO 27001 & SOC 2 Certified</div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
               
               <div>
-                <h3 className="text-3xl font-bold text-foreground mb-6">Proven Track Record</h3>
+                <motion.h3 
+                  initial={{ x: 50, opacity: 0 }}
+                  whileInView={{ x: 0, opacity: 1 }}
+                  transition={{ duration: 0.6 }}
+                  viewport={{ once: true }}
+                  className="text-3xl font-bold gradient-text mb-6"
+                >
+                  Proven Track Record
+                </motion.h3>
                 <div className="space-y-6">
-                  {additionalBenefits.map((benefit, index) => (
-                    <div key={index} className="flex items-start space-x-4" data-testid={`benefit-${index}`}>
-                      <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                  {[
+                    { title: "300+ Successful Deployments", desc: "Across Fortune 500 companies and enterprise clients" },
+                    { title: "99.9% Pipeline Reliability", desc: "Self-healing systems with automated monitoring" },
+                    { title: "24/7 Expert Support", desc: "Global team ensuring continuous operations" }
+                  ].map((benefit, index) => (
+                    <motion.div 
+                      key={index}
+                      initial={{ x: 50, opacity: 0 }}
+                      whileInView={{ x: 0, opacity: 1 }}
+                      transition={{ duration: 0.6, delay: index * 0.1 }}
+                      viewport={{ once: true }}
+                      whileHover={{ x: 10 }}
+                      className="flex items-start space-x-4 group"
+                      data-testid={`benefit-${index}`}
+                    >
+                      <motion.div 
+                        whileHover={{ scale: 1.2, rotate: 360 }}
+                        transition={{ duration: 0.3 }}
+                        className="w-8 h-8 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 group-hover:shadow-lg"
+                      >
                         <Check className="h-5 w-5 text-white" />
-                      </div>
+                      </motion.div>
                       <div>
-                        <div className="font-semibold text-card-foreground">{benefit.title}</div>
-                        <div className="text-muted-foreground">{benefit.description}</div>
+                        <div className="font-semibold text-card-foreground group-hover:text-primary transition-colors">
+                          {benefit.title}
+                        </div>
+                        <div className="text-muted-foreground">{benefit.desc}</div>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -431,176 +757,303 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/20"></div>
         
         {/* Animated background elements */}
-        <div className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full animate-pulse"></div>
-        <div className="absolute bottom-10 right-10 w-24 h-24 bg-white/10 rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.6, 0.3]
+          }}
+          transition={{ 
+            duration: 4,
+            repeat: 999999,
+            ease: "easeInOut"
+          }}
+          className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full"
+        ></motion.div>
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.3, 1],
+            opacity: [0.2, 0.5, 0.2]
+          }}
+          transition={{ 
+            duration: 5,
+            repeat: 999999,
+            ease: "easeInOut",
+            delay: 1
+          }}
+          className="absolute bottom-10 right-10 w-24 h-24 bg-white/10 rounded-full"
+        ></motion.div>
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.1, 1],
+            opacity: [0.4, 0.7, 0.4]
+          }}
+          transition={{ 
+            duration: 3,
+            repeat: 999999,
+            ease: "easeInOut",
+            delay: 0.5
+          }}
+          className="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full"
+        ></motion.div>
         
         <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-8">
+          <motion.h2 
+            initial={{ y: 100, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-4xl md:text-6xl font-bold text-white mb-8"
+          >
             Ready to Transform Your{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">
+            <motion.span 
+              className="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200"
+              animate={{
+                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"]
+              }}
+              transition={{
+                duration: 3,
+                repeat: 999999,
+                ease: "easeInOut"
+              }}
+            >
               DataOps Journey?
-            </span>
-          </h2>
+            </motion.span>
+          </motion.h2>
           
-          <p className="text-xl md:text-2xl text-blue-100 mb-12 max-w-3xl mx-auto">
+          <motion.p 
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="text-xl md:text-2xl text-blue-100 mb-12 max-w-3xl mx-auto"
+          >
             Join leading enterprises who trust Decision Minds to accelerate their data transformation 
             and unlock the full potential of their data assets.
-          </p>
+          </motion.p>
           
-          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
-            <Button 
-              size="lg" 
-              className="bg-white text-primary hover:bg-gray-100 transition-all shadow-2xl px-10 py-4 text-xl font-bold"
-              data-testid="button-talk-to-experts"
-            >
-              <Brain className="mr-3 h-6 w-6" />
-              Talk to Our Experts
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary transition-all px-10 py-4 text-xl font-bold"
-              data-testid="button-download-case-studies"
-            >
-              <Download className="mr-3 h-6 w-6" />
-              Download Case Studies
-            </Button>
-          </div>
+          <motion.div 
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16"
+          >
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button 
+                size="lg" 
+                className="cta-glow bg-white text-primary hover:bg-gray-100 transition-all shadow-2xl px-10 py-4 text-xl font-bold"
+                data-testid="button-talk-to-experts"
+              >
+                <Brain className="mr-3 h-6 w-6" />
+                Talk to Our Experts
+              </Button>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary transition-all px-10 py-4 text-xl font-bold"
+                data-testid="button-download-case-studies"
+              >
+                <Download className="mr-3 h-6 w-6" />
+                Download Case Studies
+              </Button>
+            </motion.div>
+          </motion.div>
           
           {/* Contact Information */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="text-center" data-testid="contact-email">
-              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Mail className="h-8 w-8 text-white" />
-              </div>
-              <div className="text-white font-semibold mb-2">Email Us</div>
-              <div className="text-blue-200">solutions@decisionminds.com</div>
-            </div>
-            
-            <div className="text-center" data-testid="contact-phone">
-              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Phone className="h-8 w-8 text-white" />
-              </div>
-              <div className="text-white font-semibold mb-2">Call Us</div>
-              <div className="text-blue-200">+1 (555) 123-4567</div>
-            </div>
-            
-            <div className="text-center" data-testid="contact-location">
-              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <MapPin className="h-8 w-8 text-white" />
-              </div>
-              <div className="text-white font-semibold mb-2">Visit Us</div>
-              <div className="text-blue-200">San Francisco, CA</div>
-            </div>
-          </div>
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16"
+          >
+            {[
+              { icon: Mail, title: "Email Us", info: "solutions@decisionminds.com", testId: "contact-email" },
+              { icon: Phone, title: "Call Us", info: "+1 (555) 123-4567", testId: "contact-phone" },
+              { icon: MapPin, title: "Visit Us", info: "San Francisco, CA", testId: "contact-location" }
+            ].map((contact, index) => {
+              const IconComponent = contact.icon;
+              return (
+                <motion.div 
+                  key={index}
+                  variants={itemVariants}
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  className="text-center group"
+                  data-testid={contact.testId}
+                >
+                  <motion.div 
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                    className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-white/30 transition-all duration-300"
+                  >
+                    <IconComponent className="h-8 w-8 text-white" />
+                  </motion.div>
+                  <div className="text-white font-semibold mb-2">{contact.title}</div>
+                  <div className="text-blue-200 group-hover:text-white transition-colors">{contact.info}</div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
 
           {/* Contact Form */}
-          <div className="max-w-2xl mx-auto mt-16 bg-white/10 backdrop-blur-md rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-white mb-6">Get in Touch</h3>
+          <motion.div 
+            initial={{ y: 100, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="max-w-2xl mx-auto bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20"
+          >
+            <motion.h3 
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="text-2xl font-bold text-white mb-6"
+            >
+              Get in Touch
+            </motion.h3>
             <form className="space-y-6" data-testid="form-contact">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <motion.div 
+                initial={{ x: -50, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.7 }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-6"
+              >
                 <Input 
                   placeholder="Your Name" 
-                  className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
+                  className="bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:border-white/50"
                   data-testid="input-name"
                 />
                 <Input 
                   type="email" 
                   placeholder="Your Email" 
-                  className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
+                  className="bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:border-white/50"
                   data-testid="input-email"
                 />
-              </div>
-              <Input 
-                placeholder="Company Name" 
-                className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
-                data-testid="input-company"
-              />
-              <Textarea 
-                placeholder="Tell us about your DataOps challenges..." 
-                rows={4}
-                className="bg-white/20 border-white/30 text-white placeholder:text-white/70"
-                data-testid="textarea-message"
-              />
-              <Button 
-                type="submit" 
-                size="lg" 
-                className="w-full bg-white text-primary hover:bg-gray-100 transition-all"
-                data-testid="button-send-message"
+              </motion.div>
+              <motion.div
+                initial={{ x: 50, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                transition={{ delay: 0.8 }}
               >
-                Send Message
-              </Button>
+                <Input 
+                  placeholder="Company Name" 
+                  className="bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:border-white/50"
+                  data-testid="input-company"
+                />
+              </motion.div>
+              <motion.div
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.9 }}
+              >
+                <Textarea 
+                  placeholder="Tell us about your DataOps challenges..." 
+                  rows={4}
+                  className="bg-white/20 border-white/30 text-white placeholder:text-white/70 focus:border-white/50"
+                  data-testid="textarea-message"
+                />
+              </motion.div>
+              <motion.div
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                transition={{ delay: 1, type: "spring" }}
+              >
+                <Button 
+                  type="submit" 
+                  size="lg" 
+                  className="cta-glow w-full bg-white text-primary hover:bg-gray-100 transition-all"
+                  data-testid="button-send-message"
+                >
+                  Send Message
+                </Button>
+              </motion.div>
             </form>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-card border-t border-border py-16">
-        <div className="max-w-7xl mx-auto px-6">
+      <motion.footer 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="bg-card border-t border-border py-16 relative overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent"></div>
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-            {/* Company Info */}
-            <div className="md:col-span-2">
-              <div className="flex items-center space-x-3 mb-6">
-                <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                  <Brain className="h-6 w-6 text-primary-foreground" />
+            <motion.div 
+              initial={{ x: -50, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="space-y-4"
+            >
+              <div className="flex items-center space-x-3">
+                <div className="w-8 h-8 bg-gradient-to-br from-primary to-purple-600 rounded-lg flex items-center justify-center">
+                  <Brain className="h-5 w-5 text-white" />
                 </div>
-                <span className="text-2xl font-bold text-foreground">Decision Minds</span>
+                <span className="text-xl font-bold gradient-text">Decision Minds</span>
               </div>
-              <p className="text-muted-foreground mb-6 leading-relaxed max-w-md">
-                Empowering businesses with end-to-end DataOps solutions that transform raw data into strategic insights 
-                through intelligent automation and AI-powered optimization.
+              <p className="text-muted-foreground">
+                Empowering businesses with intelligent DataOps solutions and AI-powered automation.
               </p>
               <div className="flex space-x-4">
-                <a href="#" className="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="link-linkedin">
-                  <Linkedin className="h-5 w-5" />
-                </a>
-                <a href="#" className="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="link-twitter">
-                  <Twitter className="h-5 w-5" />
-                </a>
-                <a href="#" className="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors" data-testid="link-github">
-                  <Github className="h-5 w-5" />
-                </a>
+                {[Linkedin, Twitter, Github].map((Icon, index) => (
+                  <motion.div
+                    key={index}
+                    whileHover={{ scale: 1.2, rotate: 360 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <Icon className="h-5 w-5 text-muted-foreground hover:text-primary cursor-pointer transition-colors" />
+                  </motion.div>
+                ))}
               </div>
-            </div>
+            </motion.div>
             
-            {/* Quick Links */}
-            <div>
-              <h4 className="text-lg font-semibold text-foreground mb-6">Quick Links</h4>
-              <ul className="space-y-3">
-                <li><button onClick={() => scrollToSection('home')} className="text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-home">Home</button></li>
-                <li><button onClick={() => scrollToSection('offerings')} className="text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-offerings">Offerings</button></li>
-                <li><button onClick={() => scrollToSection('why-choose-us')} className="text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-why-us">Why Us</button></li>
-                <li><button onClick={() => scrollToSection('contact')} className="text-muted-foreground hover:text-primary transition-colors" data-testid="footer-link-contact">Contact</button></li>
-              </ul>
-            </div>
-            
-            {/* Services */}
-            <div>
-              <h4 className="text-lg font-semibold text-foreground mb-6">Services</h4>
-              <ul className="space-y-3">
-                <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Data Integration</a></li>
-                <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Analytics & BI</a></li>
-                <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">AI/ML Enablement</a></li>
-                <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Cloud Migration</a></li>
-              </ul>
-            </div>
+            {[
+              { title: "Solutions", items: ["Data Integration", "Analytics", "AI/ML", "Migration"] },
+              { title: "Company", items: ["About", "Careers", "Partners", "News"] },
+              { title: "Support", items: ["Documentation", "Help Center", "Contact", "Status"] }
+            ].map((column, index) => (
+              <motion.div 
+                key={index}
+                initial={{ y: 50, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: index * 0.1 + 0.2 }}
+                viewport={{ once: true }}
+                className="space-y-4"
+              >
+                <h4 className="font-semibold text-card-foreground">{column.title}</h4>
+                <ul className="space-y-2">
+                  {column.items.map((item, itemIndex) => (
+                    <motion.li 
+                      key={itemIndex}
+                      whileHover={{ x: 5 }}
+                      className="text-muted-foreground hover:text-primary cursor-pointer transition-colors"
+                    >
+                      {item}
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
           </div>
           
-          {/* Bottom Bar */}
-          <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-            <div className="text-muted-foreground text-sm mb-4 md:mb-0">
-              © 2025 Decision Minds. All rights reserved.
-            </div>
-            <div className="flex space-x-6 text-sm">
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">Terms of Service</a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">Cookie Policy</a>
-            </div>
-          </div>
+          <motion.div 
+            initial={{ y: 30, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            viewport={{ once: true }}
+            className="border-t border-border mt-12 pt-8 text-center text-muted-foreground"
+          >
+            <p>&copy; 2025 Decision Minds. All rights reserved.</p>
+          </motion.div>
         </div>
-      </footer>
+      </motion.footer>
     </div>
   );
 }
