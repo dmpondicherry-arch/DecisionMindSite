@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decision Minds - DataOps Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            borderRadius: {
+              lg: "var(--radius)",
+              md: "calc(var(--radius) - 2px)",
+              sm: "calc(var(--radius) - 4px)",
+            },
+            colors: {
+              background: "var(--background)",
+              foreground: "var(--foreground)",
+              card: {
+                DEFAULT: "var(--card)",
+                foreground: "var(--card-foreground)",
+              },
+              popover: {
+                DEFAULT: "var(--popover)",
+                foreground: "var(--popover-foreground)",
+              },
+              primary: {
+                DEFAULT: "var(--primary)",
+                foreground: "var(--primary-foreground)",
+              },
+              secondary: {
+                DEFAULT: "var(--secondary)",
+                foreground: "var(--secondary-foreground)",
+              },
+              muted: {
+                DEFAULT: "var(--muted)",
+                foreground: "var(--muted-foreground)",
+              },
+              accent: {
+                DEFAULT: "var(--accent)",
+                foreground: "var(--accent-foreground)",
+              },
+              destructive: {
+                DEFAULT: "var(--destructive)",
+                foreground: "var(--destructive-foreground)",
+              },
+              border: "var(--border)",
+              input: "var(--input)",
+              ring: "var(--ring)",
+            },
+            fontFamily: {
+              sans: ["Inter", "var(--font-sans)"],
+            }
+          },
+        }
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+      :root {
+        --background: hsl(210 40% 96%);
+        --foreground: hsl(222.2 84% 4.9%);
+        --card: hsl(0 0% 100%);
+        --card-foreground: hsl(222.2 84% 4.9%);
+        --popover: hsl(0 0% 100%);
+        --popover-foreground: hsl(222.2 84% 4.9%);
+        --primary: hsl(221.2 83.2% 53.3%);
+        --primary-foreground: hsl(210 40% 98%);
+        --secondary: hsl(210 40% 94%);
+        --secondary-foreground: hsl(222.2 84% 4.9%);
+        --muted: hsl(210 40% 94%);
+        --muted-foreground: hsl(215.4 16.3% 46.9%);
+        --accent: hsl(210 40% 94%);
+        --accent-foreground: hsl(222.2 84% 4.9%);
+        --destructive: hsl(0 84.2% 60.2%);
+        --destructive-foreground: hsl(210 40% 98%);
+        --border: hsl(214.3 31.8% 91.4%);
+        --input: hsl(214.3 31.8% 91.4%);
+        --ring: hsl(221.2 83.2% 53.3%);
+        --radius: 0.75rem;
+      }
+      
+      html {
+        scroll-behavior: smooth;
+      }
+      
+      .hero-gradient {
+        background: linear-gradient(135deg, hsl(221.2 83.2% 53.3%) 0%, hsl(215 100% 70%) 100%);
+      }
+      
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      }
+      
+      .navbar-blur {
+        backdrop-filter: blur(12px);
+        background: rgba(248, 250, 252, 0.8);
+      }
+    </style>
+</head>
+<body class="font-sans antialiased bg-background text-foreground">
+
+  <!-- Navigation -->
+  <!-- @COMPONENT: Navigation -->
+  <nav class="fixed top-0 w-full z-50 navbar-blur border-b border-border">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+            <i class="fas fa-brain text-primary-foreground"></i>
+          </div>
+          <span class="text-xl font-bold text-foreground">Decision Minds</span>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="text-muted-foreground hover:text-primary transition-colors">Home</a>
+          <a href="#offerings" class="text-muted-foreground hover:text-primary transition-colors">Offerings</a>
+          <a href="#why-choose-us" class="text-muted-foreground hover:text-primary transition-colors">Why Us</a>
+          <a href="#contact" class="text-muted-foreground hover:text-primary transition-colors">Contact</a>
+          <button class="bg-primary text-primary-foreground px-6 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+            Get Started
+          </button>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-foreground">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <!-- @END_COMPONENT: Navigation -->
+
+  <!-- Hero Section -->
+  <!-- @COMPONENT: HeroSection -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center hero-gradient">
+    <div class="absolute inset-0 bg-black/10"></div>
+    
+    <!-- Floating data visualization elements -->
+    <div class="absolute top-20 left-10 w-16 h-16 bg-white/20 rounded-full flex items-center justify-center animate-pulse">
+      <i class="fas fa-chart-line text-white text-xl"></i>
+    </div>
+    <div class="absolute top-32 right-20 w-20 h-20 bg-white/15 rounded-xl flex items-center justify-center animate-pulse delay-1000">
+      <i class="fas fa-database text-white text-2xl"></i>
+    </div>
+    <div class="absolute bottom-32 left-20 w-12 h-12 bg-white/25 rounded-lg flex items-center justify-center animate-pulse delay-500">
+      <i class="fas fa-cogs text-white"></i>
+    </div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+      <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+        Transform Your Data Journey with 
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">
+          Intelligent DataOps
+        </span>
+      </h1>
+      
+      <p class="text-xl md:text-2xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed">
+        From ingestion to analytics, we deliver automation, reliability, and AI-powered intelligence for your enterprise data.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+        <button class="bg-white text-primary px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all shadow-xl">
+          <i class="fas fa-rocket mr-2"></i>
+          Get Started
+        </button>
+        <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-primary transition-all">
+          <i class="fas fa-phone mr-2"></i>
+          Contact Us
+        </button>
+      </div>
+      
+      <!-- Key Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 max-w-4xl mx-auto">
+        <div class="text-center">
+          <div class="text-4xl font-bold text-white mb-2">300+</div>
+          <div class="text-blue-200">Successful Deployments</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-white mb-2">50+</div>
+          <div class="text-blue-200">Enterprise Clients</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-bold text-white mb-2">99.9%</div>
+          <div class="text-blue-200">Pipeline Reliability</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- @END_COMPONENT: HeroSection -->
+
+  <!-- Tagline Section -->
+  <section class="py-16 bg-card">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-foreground mb-4">
+        Empowering Businesses with End-to-End DataOps Solutions
+      </h2>
+      <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+        We bridge the gap between raw data and actionable insights through intelligent automation, 
+        scalable architecture, and AI-powered optimization.
+      </p>
+    </div>
+  </section>
+
+  <!-- Our Offerings Section -->
+  <!-- @COMPONENT: OfferingsSection -->
+  <section id="offerings" class="py-20 bg-muted/30">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6">Our Offerings</h2>
+        <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+          Comprehensive DataOps solutions designed to accelerate your data transformation journey
+        </p>
+      </div>
+      
+      <!-- @MAP: offerings.map(offering => ( -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Offering 1: Data Ingestion & Integration -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-download text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">Data Ingestion & Integration</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Multi-source ingestion (databases, APIs, logs, IoT, Kafka, cloud storage), real-time pipelines (Kafka, Spark, Flink), CDC sync, third-party integrations (Salesforce, ERP, SAP, Shopify).
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 2: Data Transformation & ETL/ELT -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-exchange-alt text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">Data Transformation & ETL/ELT</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Automated pipelines (Databricks, Snowflake, Airflow), auto-remediation for failures, AI-powered data wrangling, schema evolution handling.
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 3: Data Quality & Governance -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-shield-alt text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">Data Quality & Governance</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Data quality monitoring, anomaly detection, rules engine validation, duplicate/error handling, metadata & lineage tracking.
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 4: Data Observability & Reliability -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-eye text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">Data Observability & Reliability</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Observability dashboards, AI-driven root cause analysis, self-healing pipelines, cost optimization.
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 5: Data Migration & Modernization -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-cloud-upload-alt text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">Data Migration & Modernization</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Legacy to cloud migration, AI-assisted migration, lake → lakehouse transformation, multi-cloud migration.
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 6: Advanced Analytics & Visualization -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-chart-bar text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">Advanced Analytics & Visualization</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            BI dashboards (Power BI, Tableau, Looker), self-service analytics, real-time dashboards, predictive analytics.
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 7: AI/ML DataOps Enablement -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-robot text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">AI/ML DataOps Enablement</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Feature store management, MLOps integration, data drift detection, AI-powered data cleaning.
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 8: Security, Compliance & Governance -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-lock text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">Security, Compliance & Governance</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Data masking/anonymization, role-based security, audit trails, compliance automation (GDPR, HIPAA).
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 9: DataOps Automation & CI/CD -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-cogs text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">DataOps Automation & CI/CD</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            CI/CD pipelines, Infrastructure as Code (Terraform, Kubernetes), data version control, blue/green deployment.
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- Offering 10: Value-Added Services -->
+        <div class="bg-card rounded-2xl p-8 shadow-lg card-hover border border-border md:col-span-2 lg:col-span-1">
+          <div class="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
+            <i class="fas fa-plus-circle text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-card-foreground mb-4">Value-Added Services</h3>
+          <p class="text-muted-foreground mb-6 leading-relaxed">
+            Data catalog & discovery, knowledge graphs, chatbot-powered analytics, Cloud FinOps optimization.
+          </p>
+          <div class="flex items-center text-primary font-semibold">
+            <span>Learn More</span>
+            <i class="fas fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+      </div>
+      <!-- @END_MAP )) -->
+    </div>
+  </section>
+  <!-- @END_COMPONENT: OfferingsSection -->
+
+  <!-- Why Choose Us Section -->
+  <!-- @COMPONENT: WhyChooseUsSection -->
+  <section id="why-choose-us" class="py-20 bg-card">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6">Why Choose Decision Minds</h2>
+        <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+          We combine deep technical expertise with proven business results to deliver DataOps solutions that drive real value.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Feature 1 -->
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-infinity text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-card-foreground mb-4">End-to-End DataOps Expertise</h3>
+          <p class="text-muted-foreground leading-relaxed">
+            Complete data lifecycle management from ingestion to insights with proven methodologies and best practices.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-brain text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-card-foreground mb-4">AI-Powered Automation</h3>
+          <p class="text-muted-foreground leading-relaxed">
+            Intelligent automation reduces manual effort by 80% while improving data quality and pipeline reliability.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-cloud text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-card-foreground mb-4">Cloud & Multi-Platform Support</h3>
+          <p class="text-muted-foreground leading-relaxed">
+            Seamless integration across AWS, Azure, GCP, and hybrid environments with vendor-agnostic architecture.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="text-center group">
+          <div class="w-20 h-20 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+            <i class="fas fa-tachometer-alt text-white text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-card-foreground mb-4">Faster Time to Insights</h3>
+          <p class="text-muted-foreground leading-relaxed">
+            Accelerate analytics delivery by 60% with pre-built accelerators and automated deployment pipelines.
+          </p>
+        </div>
+      </div>
+
+      <!-- Additional Benefits -->
+      <div class="mt-16 bg-muted/50 rounded-3xl p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <!-- Modern data center infrastructure illustration -->
+          <div class="relative">
+            <div class="bg-gradient-to-br from-primary/20 to-blue-600/20 rounded-2xl p-8 h-80 flex items-center justify-center">
+              <div class="text-center">
+                <i class="fas fa-server text-6xl text-primary mb-4"></i>
+                <div class="text-2xl font-bold text-foreground mb-2">Enterprise-Grade Infrastructure</div>
+                <div class="text-muted-foreground">ISO 27001 & SOC 2 Certified</div>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h3 class="text-3xl font-bold text-foreground mb-6">Proven Track Record</h3>
+            <div class="space-y-6">
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-check text-white"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-card-foreground">300+ Successful Deployments</div>
+                  <div class="text-muted-foreground">Across Fortune 500 companies and enterprise clients</div>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-check text-white"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-card-foreground">99.9% Pipeline Reliability</div>
+                  <div class="text-muted-foreground">Self-healing systems with automated monitoring</div>
+                </div>
+              </div>
+              
+              <div class="flex items-start space-x-4">
+                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-check text-white"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-card-foreground">24/7 Expert Support</div>
+                  <div class="text-muted-foreground">Global team ensuring continuous operations</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- @END_COMPONENT: WhyChooseUsSection -->
+
+  <!-- Call to Action Section -->
+  <!-- @COMPONENT: CTASection -->
+  <section id="contact" class="py-20 hero-gradient relative overflow-hidden">
+    <div class="absolute inset-0 bg-black/20"></div>
+    
+    <!-- Animated background elements -->
+    <div class="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full animate-pulse"></div>
+    <div class="absolute bottom-10 right-10 w-24 h-24 bg-white/10 rounded-full animate-pulse delay-1000"></div>
+    <div class="absolute top-1/2 left-1/4 w-16 h-16 bg-white/10 rounded-full animate-pulse delay-500"></div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-4xl md:text-6xl font-bold text-white mb-8">
+        Ready to Transform Your 
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-200">
+          DataOps Journey?
+        </span>
+      </h2>
+      
+      <p class="text-xl md:text-2xl text-blue-100 mb-12 max-w-3xl mx-auto">
+        Join leading enterprises who trust Decision Minds to accelerate their data transformation 
+        and unlock the full potential of their data assets.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16">
+        <button class="bg-white text-primary px-10 py-4 rounded-xl font-bold text-xl hover:bg-gray-100 transition-all shadow-2xl">
+          <i class="fas fa-comments mr-3"></i>
+          Talk to Our Experts
+        </button>
+        <button class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-xl font-bold text-xl hover:bg-white hover:text-primary transition-all">
+          <i class="fas fa-download mr-3"></i>
+          Download Case Studies
+        </button>
+      </div>
+      
+      <!-- Contact Information -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+        <div class="text-center">
+          <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-envelope text-white text-xl"></i>
+          </div>
+          <div class="text-white font-semibold mb-2">Email Us</div>
+          <div class="text-blue-200" data-mock="true">solutions@decisionminds.com</div>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-phone text-white text-xl"></i>
+          </div>
+          <div class="text-white font-semibold mb-2">Call Us</div>
+          <div class="text-blue-200" data-mock="true">+1 (555) 123-4567</div>
+        </div>
+        
+        <div class="text-center">
+          <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-map-marker-alt text-white text-xl"></i>
+          </div>
+          <div class="text-white font-semibold mb-2">Visit Us</div>
+          <div class="text-blue-200" data-mock="true">San Francisco, CA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- @END_COMPONENT: CTASection -->
+
+  <!-- Footer -->
+  <!-- @COMPONENT: Footer -->
+  <footer class="bg-card border-t border-border py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <!-- Company Info -->
+        <div class="md:col-span-2">
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+              <i class="fas fa-brain text-primary-foreground"></i>
+            </div>
+            <span class="text-2xl font-bold text-foreground">Decision Minds</span>
+          </div>
+          <p class="text-muted-foreground mb-6 leading-relaxed max-w-md">
+            Empowering businesses with end-to-end DataOps solutions that transform raw data into strategic insights 
+            through intelligent automation and AI-powered optimization.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-muted rounded-full flex items-center justify-center hover:bg-primary hover:text-primary-foreground transition-colors">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-lg font-semibold text-foreground mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-muted-foreground hover:text-primary transition-colors">Home</a></li>
+            <li><a href="#offerings" class="text-muted-foreground hover:text-primary transition-colors">Offerings</a></li>
+            <li><a href="#why-choose-us" class="text-muted-foreground hover:text-primary transition-colors">Why Us</a></li>
+            <li><a href="#contact" class="text-muted-foreground hover:text-primary transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        
+        <!-- Services -->
+        <div>
+          <h4 class="text-lg font-semibold text-foreground mb-6">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Data Integration</a></li>
+            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Analytics & BI</a></li>
+            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">AI/ML Enablement</a></li>
+            <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Cloud Migration</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- Bottom Bar -->
+      <div class="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <div class="text-muted-foreground text-sm mb-4 md:mb-0">
+          © 2025 Decision Minds. All rights reserved.
+        </div>
+        <div class="flex space-x-6 text-sm">
+          <a href="#" class="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a>
+          <a href="#" class="text-muted-foreground hover:text-primary transition-colors">Terms of Service</a>
+          <a href="#" class="text-muted-foreground hover:text-primary transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- @END_COMPONENT: Footer -->
+
+  <script>
+    // Smooth scrolling for navigation links
+    (function() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        });
+      });
+
+      // Mobile menu toggle (basic implementation)
+      const mobileMenuButton = document.querySelector('.md\\:hidden button');
+      if (mobileMenuButton) {
+        mobileMenuButton.addEventListener('click', function() {
+          // TODO: Implement mobile menu toggle functionality
+          console.log('Mobile menu clicked - implement toggle logic');
+        });
+      }
+
+      // CTA button click handlers
+      document.querySelectorAll('button').forEach(button => {
+        if (button.textContent.includes('Get Started') || 
+            button.textContent.includes('Contact Us') || 
+            button.textContent.includes('Talk to Our Experts')) {
+          button.addEventListener('click', function() {
+            // TODO: Implement contact form modal or redirect to contact section
+            console.log('CTA button clicked:', this.textContent);
+          });
+        }
+      });
+
+      // Add navbar background on scroll
+      window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('nav');
+        if (window.scrollY > 50) {
+          navbar.classList.add('bg-white/95');
+        } else {
+          navbar.classList.remove('bg-white/95');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
