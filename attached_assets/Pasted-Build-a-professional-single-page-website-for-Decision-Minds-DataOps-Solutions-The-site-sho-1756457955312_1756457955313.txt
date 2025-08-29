@@ -1,0 +1,68 @@
+Build a professional single-page website for **Decision Minds – DataOps Solutions**.  
+The site should be clean, modern, and business-focused, similar in layout/style to this reference site: https://dmxai-nkrvivek.replit.app/  
+
+### Branding:
+- Company Name: **Decision Minds**
+- Tagline: **Empowering Businesses with End-to-End DataOps Solutions**
+- Theme: Professional, Tech-focused, Clean UI
+- Colors: Shades of Blue, White, Grey (Data/Cloud theme)
+
+### Sections to include:
+
+1. **Hero Section**
+   - Headline: "Transform Your Data Journey with Intelligent DataOps"
+   - Subtext: "From ingestion to analytics, we deliver automation, reliability, and AI-powered intelligence for your enterprise data."
+   - CTA Button: **"Get Started"** and **"Contact Us"**
+
+2. **Our Offerings** (as service cards/tiles)
+   - 🔹 1. Data Ingestion & Integration  
+     Multi-source ingestion (databases, APIs, logs, IoT, Kafka, cloud storage), real-time pipelines (Kafka, Spark, Flink), CDC sync, third-party integrations (Salesforce, ERP, SAP, Shopify).
+
+   - 🔹 2. Data Transformation & ETL/ELT  
+     Automated pipelines (Databricks, Snowflake, Airflow), auto-remediation for failures, AI-powered data wrangling, schema evolution handling.
+
+   - 🔹 3. Data Quality & Governance  
+     Data quality monitoring, anomaly detection, rules engine validation, duplicate/error handling, metadata & lineage tracking.
+
+   - 🔹 4. Data Observability & Reliability  
+     Observability dashboards, AI-driven root cause analysis, self-healing pipelines, cost optimization.
+
+   - 🔹 5. Data Migration & Modernization  
+     Legacy to cloud migration, AI-assisted migration, lake → lakehouse transformation, multi-cloud migration.
+
+   - 🔹 6. Advanced Analytics & Visualization  
+     BI dashboards (Power BI, Tableau, Looker), self-service analytics, real-time dashboards, predictive analytics.
+
+   - 🔹 7. AI/ML DataOps Enablement  
+     Feature store management, MLOps integration, data drift detection, AI-powered data cleaning.
+
+   - 🔹 8. Security, Compliance & Governance  
+     Data masking/anonymization, role-based security, audit trails, compliance automation (GDPR, HIPAA).
+
+   - 🔹 9. DataOps Automation & CI/CD  
+     CI/CD pipelines, Infrastructure as Code (Terraform, Kubernetes), data version control, blue/green deployment.
+
+   - 🔹 10. Value-Added Services  
+     Data catalog & discovery, knowledge graphs, chatbot-powered analytics, Cloud FinOps optimization.
+
+3. **Why Choose Us**
+   - Icons + text highlighting:  
+     ✅ End-to-End DataOps Expertise  
+     ✅ AI-Powered Automation  
+     ✅ Cloud & Multi-Platform Support  
+     ✅ Faster Time to Insights  
+
+4. **Call to Action Section**
+   - Headline: "Ready to Transform Your DataOps Journey?"  
+   - Button: **"Talk to Our Experts"**
+
+5. **Footer**
+   - Company name: Decision Minds © 2025  
+   - Contact info (placeholder)  
+   - Links: Home | Offerings | Contact  
+
+### Requirements:
+- Responsive design (works on desktop, tablet, mobile).
+- Smooth scrolling navigation.
+- Use cards/grids for offerings.
+- Clean typography and icons for tech feel.
